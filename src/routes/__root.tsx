@@ -126,12 +126,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <header className="border-b border-border">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link to="/" className="font-display text-xl font-bold">Opportunity<span className="text-primary">Radar</span></Link>
-          <div className="flex gap-5 text-sm">
-            <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }}>Feed</Link>
-            <Link to="/tracker" activeProps={{ className: "text-primary" }}>Tracker</Link>
+      <header className="glass sticky top-0 z-30 border-b border-border">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold">
+            <span className="radar-dot" aria-hidden />
+            Opportunity<span className="text-primary">Radar</span>
+          </Link>
+          <div className="flex gap-1 rounded-full border border-border p-1 text-sm">
+            <Link to="/" activeOptions={{ exact: true }} className="rounded-full px-4 py-1.5 text-muted-foreground transition hover:text-foreground" activeProps={{ className: "!bg-primary !text-primary-foreground" }}>Feed</Link>
+            <Link to="/tracker" className="rounded-full px-4 py-1.5 text-muted-foreground transition hover:text-foreground" activeProps={{ className: "!bg-primary !text-primary-foreground" }}>Tracker</Link>
           </div>
         </nav>
       </header>

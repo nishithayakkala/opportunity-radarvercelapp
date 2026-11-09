@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { OPPORTUNITIES } from "@/lib/data";
 import { checkEligibility, daysLeft, matchScore } from "@/lib/matching";
+import { MatchRing } from "@/components/MatchRing";
 import { setApp, STATUSES, toggleSaved, useStore, type AppStatus } from "@/lib/store";
 
 export const Route = createFileRoute("/opportunity/$id")({
@@ -26,7 +27,7 @@ function Detail() {
   const days = daysLeft(o.deadline);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-10">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-10 animate-rise">
       <Link to="/" className="text-sm text-muted-foreground hover:text-primary">← Back to feed</Link>
       <div className="space-y-2">
         <span className="chip">{o.category}</span>
@@ -37,9 +38,17 @@ function Detail() {
       <p>{o.description}</p>
 
       <div className="card-surface space-y-3 p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display font-semibold">Eligibility check</h2>
-          <span className="font-display font-semibold text-primary">{matchScore(o, profile)}% match</span>
+        <div className="flex items-center gap-4">
+          <MatchRing value={matchScore(o, profile)} size={72} />
+          <div className="flex-1">
+            <h2 className="font-display font-semibold">Eligibility check</h2>
+            {(() => { const c = checkEligibility(o, profile); const ok = c.filter((x) => x.status !== "missing").length; return (
+              <>
+                <p className="text-sm text-muted-foreground">{ok} of {c.length} requirements met</p>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary transition-all" style={{ width: `${(ok / c.length) * 100}%` }} /></div>
+              </>
+            ); })()}
+          </div>
         </div>
         <ul className="space-y-1 text-sm">
           {checkEligibility(o, profile).map((c) => (
