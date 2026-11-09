@@ -48,7 +48,7 @@ function Tracker() {
                 {tracked.filter((o) => (apps[o.id]?.status ?? "Not Applied") === s).map((o) => (
                   <Link key={o.id} to="/opportunity/$id" params={{ id: o.id }} className="block rounded-md bg-muted p-3 text-sm hover:text-primary">
                     {o.title}
-                    {apps[o.id]?.notes && <span className="mt-1 block text-xs text-muted-foreground">{apps[o.id].notes}</span>}
+                    {apps[o.id]?.notes && <span className="mt-1 block text-xs text-muted-foreground">{apps[o.id]?.notes}</span>}
                   </Link>
                 ))}
               </div>
