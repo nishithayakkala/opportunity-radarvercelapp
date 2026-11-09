@@ -117,7 +117,7 @@ function Feed() {
           <p className="text-xs text-muted-foreground">Your feed re-ranks instantly as you edit.</p>
         </aside>
 
-        <section className="space-y-5">
+        <section className="min-w-0 space-y-5">
           <div className="card-surface glass sticky top-[4.5rem] z-20 space-y-3 p-3">
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative min-w-[200px] flex-1">
