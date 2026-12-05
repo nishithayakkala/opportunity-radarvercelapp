@@ -1,26 +1,7 @@
-# Opportunity Radarvercelapp
+# Opportunity Radar
 
-can you create a website
+**One Platform, Every Opportunity**
 
-This project was built with [Lovable](https://lovable.dev).
+Opportunity Radar is a student-focused web application designed to help students discover opportunities such as internships, scholarships, hackathons, competitions, courses, and workshops.
 
-**Live app**: https://opportunity-radarvercelapp.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1b149f77-fdd1-44dd-9ecb-50bb439358bb).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+The platform helps students explore opportunities, check eligibility, save listings, and manage their applications in one place.
